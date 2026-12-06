@@ -1,0 +1,17 @@
+{
+  "hardware": {
+    "cpu": "Apple M1",
+    "memory_bytes": 8589934592,
+    "os": "macOS 26.6.2",
+    "architecture": "arm64"
+  },
+  "runtime": {
+    "mlx_lm": "0.32.2",
+    "docling": "2.156.0"
+  },
+  "native_gpu_test": "running",
+  "sandboxed_mlx": "Metal unavailable; see providers.json",
+  "model": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+  "license": "apache-2.0",
+  "revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3"
+}

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "reference": "Explain this invoice",
+  "transcript": "Explain this invoice.",
+  "language": "en",
+  "tts_mime": "audio/aiff",
+  "model_revision": "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+  "scope": "One synthetic local TTS/STT utterance; not representative voice accuracy or navigation evaluation.",
+  "seconds": 5.8700331249999635
+}

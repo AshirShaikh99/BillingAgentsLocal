@@ -1,0 +1,5 @@
+kind,number,supplier,order_number,currency,date,sku,description,quantity,unit,unit_price,discount,tax_rate,tax_amount,line_total,subtotal,tax_total,total
+purchase_order,PO-2088,Northstar Supply Co.,PO-2088,USD,2026-11-24,DSK-01,Oak desk natural finish,10,each,250,0,0,0,2500,5000,0,5000
+purchase_order,PO-2088,Northstar Supply Co.,PO-2088,USD,2026-11-24,CHR-02,Task chair graphite,10,each,150,0,0,0,1500,5000,0,5000
+purchase_order,PO-2088,Northstar Supply Co.,PO-2088,USD,2026-11-24,LMP-03,Adjustable desk lamp,10,each,60,0,0,0,600,5000,0,5000
+purchase_order,PO-2088,Northstar Supply Co.,PO-2088,USD,2026-11-24,ARM-04,Monitor arm single,10,each,40,0,0,0,400,5000,0,5000

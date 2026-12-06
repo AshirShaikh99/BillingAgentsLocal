@@ -1,0 +1,11 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "requested_seconds": 120,
+  "backend": "none",
+  "passed": true,
+  "documents": 177,
+  "approved_reports": 59,
+  "cycles": 59,
+  "seconds": 121.64696149999963,
+  "limitations": "Synthetic structured records with repeated orderly restart; no OCR/model workload, power loss or multi-day reliability claim."
+}

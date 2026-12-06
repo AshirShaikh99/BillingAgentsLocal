@@ -1,0 +1,12 @@
+{
+  "backend": "mlx",
+  "model": "/absolute/path/to/downloaded-mlx-model",
+  "ocr": true,
+  "ocr_artifacts": "/absolute/path/to/docling-models",
+  "matcher_path": "models/matcher.joblib",
+  "mode": "multi_agent",
+  "max_calls": 5,
+  "max_tokens": 2048,
+  "job_timeout": 300,
+  "inference_timeout": 90
+}

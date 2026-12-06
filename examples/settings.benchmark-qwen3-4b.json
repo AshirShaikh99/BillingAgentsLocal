@@ -1,0 +1,11 @@
+{
+  "backend": "mlx",
+  "model": "models/qwen3-4b-instruct-4bit",
+  "mode": "single_agent",
+  "max_calls": 5,
+  "max_tokens": 2048,
+  "inference_timeout": 300,
+  "job_timeout": 900,
+  "ocr": false,
+  "low_memory": true
+}

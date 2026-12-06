@@ -1,0 +1,170 @@
+{
+  "candidates": [
+    {
+      "config": "examples/settings.benchmark-small.json",
+      "prompt_contract": "compact-schema-v1",
+      "manifest": {
+        "backend": "mlx",
+        "model": "models/qwen-0.5b-4bit",
+        "local_directory_exists": true,
+        "download_size_bytes": 289602422,
+        "download_size_status": "Measured local files",
+        "license": "apache-2.0",
+        "license_files": [],
+        "resource_estimate": {
+          "label": "Unvalidated planning estimate, not a tested hardware claim",
+          "weights_on_disk_bytes": 289602422,
+          "working_memory": "Model weights plus KV cache, runtime, OCR and OS overhead. Benchmark the chosen model and context before assuming hardware fit."
+        }
+      },
+      "tasks": [
+        {
+          "task": "extraction",
+          "passed": false,
+          "seconds": 6.741543208016083,
+          "error": "conversion from NoneType to Decimal is not supported",
+          "raw_output": "{\n    \"kind\": \"invoice\",\n    \"number\": \"I-100\",\n    \"supplier\": \"Supplier Example Supply\",\n    \"supplier_id\": \"1234567890\",\n    \"order_number\": \"P-100\",\n    \"currency\": \"USD\",\n    \"date\": \"2026-12-01\",\n    \"lines\": [\n        {\n            \"sku\": \"DESCK\",\n            \"description\": \"Supplier Example Supply\",\n            \"quantity\": \"10\",\n            \"unit\": \"desk\",\n            \"unit_price\": \"500.00\",\n            \"discount\": \"0.00\",\n            \"tax_rate\": \"0.00\",\n            \"tax_amount\": \"0.00\",\n            \"line_total\": \"5000.00\",\n            \"page\": 1,\n            \"evidence\": \"Invoice I-100. Supplier Example Supply. Order P-100. Date 2026-12-01. Currency USD. SKU DESK, Office desk, quantity 10 each, unit price 500.00. Subtotal 5000.00, tax 0.00, total 5000.00. Page 1.\"\n        }\n    ]\n}",
+          "usage": {
+            "prompt_tokens": 848,
+            "generated_tokens": 286,
+            "peak_memory_gb": 0.856997184
+          }
+        },
+        {
+          "task": "tool_selection",
+          "passed": false,
+          "seconds": 1.0613953749998473,
+          "error": "2 validation errors for Investigation\nmissing_records\n  Input should be a valid list [type=list_type, input_value={'items': 2, 'maxItems': ...id': 'I-100', 'page': 1}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type\ncitations\n  Input should be a valid list [type=list_type, input_value={'document_id': 'I-100', 'page': 1}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/list_type",
+          "raw_output": "{\n  \"explanation\": \"The task requires a tool selection process to find relevant documents for the missing delivery record.\",\n  \"missing_records\": {\n    \"items\": 2,\n    \"maxItems\": 30,\n    \"document_id\": \"I-100\",\n    \"page\": 1\n  },\n  \"citations\": {\n    \"document_id\": \"I-100\",\n    \"page\": 1\n  },\n  \"tool\": \"search_documents\",\n  \"query\": \"I-100, order: P-100, missing: delivery record\"\n}",
+          "usage": {
+            "prompt_tokens": 357,
+            "generated_tokens": 128,
+            "peak_memory_gb": 0.856997184
+          }
+        },
+        {
+          "task": "explanation",
+          "passed": false,
+          "seconds": 0.9116136250086129,
+          "error": "1 validation error for Explanation\nverdict\n  Input should be 'missing_evidence' [type=literal_error, input_value='missing evidence', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/literal_error",
+          "raw_output": "{\n  \"task\": \"explanation\",\n  \"verdict\": \"missing evidence\",\n  \"billed\": \"5000\",\n  \"supported\": \"4000\",\n  \"explanation\": \"The invoice bill amount is provided, but the delivery evidence is not available.\",\n  \"citations\": [\n    {\n      \"document_id\": \"invoice\",\n      \"page\": 1\n    },\n    {\n      \"document_id\": \"delivery\",\n      \"page\": 1\n    }\n  ]\n}",
+          "usage": {
+            "prompt_tokens": 336,
+            "generated_tokens": 108,
+            "peak_memory_gb": 0.856997184
+          }
+        }
+      ],
+      "automated_contracts_passed": false,
+      "human_explanation_review_required": true
+    },
+    {
+      "config": "examples/settings.benchmark-qwen3.json",
+      "prompt_contract": "compact-schema-v1",
+      "manifest": {
+        "backend": "mlx",
+        "model": "models/qwen3-0.6b-4bit",
+        "local_directory_exists": true,
+        "download_size_bytes": 351387565,
+        "download_size_status": "Measured local files",
+        "license": "apache-2.0",
+        "license_files": [],
+        "resource_estimate": {
+          "label": "Unvalidated planning estimate, not a tested hardware claim",
+          "weights_on_disk_bytes": 351387565,
+          "working_memory": "Model weights plus KV cache, runtime, OCR and OS overhead. Benchmark the chosen model and context before assuming hardware fit."
+        }
+      },
+      "tasks": [
+        {
+          "task": "extraction",
+          "passed": true,
+          "seconds": 7.685116332984762,
+          "usage": {
+            "prompt_tokens": 852,
+            "generated_tokens": 279,
+            "peak_memory_gb": 1.14570404
+          },
+          "output": {
+            "kind": "invoice",
+            "number": "I-100",
+            "supplier": "Supplier Example Supply",
+            "supplier_id": null,
+            "order_number": "P-100",
+            "references": [],
+            "currency": "USD",
+            "date": "2026-12-01",
+            "subtotal": null,
+            "discount": "0",
+            "tax_total": null,
+            "total": "5000.00",
+            "total_evidence": "Invoice I-100. Supplier Example Supply. Order P-100. Date 2026-12-01. Currency USD. SKU DESK, Office desk, quantity 10 each, unit price 500.00. Subtotal 5000.00, tax 0.00, total 5000.00. Page 1.",
+            "original_text": "",
+            "raw": {},
+            "lines": [
+              {
+                "sku": "DESK",
+                "description": "Office desk",
+                "quantity": "10",
+                "unit": "each",
+                "unit_price": "500.00",
+                "discount": "0.00",
+                "tax_rate": "0.00",
+                "tax_amount": "0.00",
+                "line_total": "5000.00",
+                "page": 1,
+                "evidence": "",
+                "bbox": null,
+                "confidence": null,
+                "raw": {}
+              }
+            ]
+          }
+        },
+        {
+          "task": "tool_selection",
+          "passed": false,
+          "seconds": 1.570077707991004,
+          "error": "1 validation error for Investigation\nevidence\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'instruction': 'Request ...-100', 'order': 'P-100'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden",
+          "raw_output": "```json\n{\n  \"explanation\": \"The missing delivery record was identified through a search_documents tool call with a useful query. No additional records were found in the provided evidence.\",\n  \"missing_records\": [],\n  \"citations\": [\n    {\n      \"document_id\": \"I-100\",\n      \"page\": 1\n    }\n  ],\n  \"tool\": \"search_documents\",\n  \"query\": \"Delivery record missing\",\n  \"evidence\": {\n    \"instruction\": \"Request exactly one read-only search_documents call with a useful query for the missing delivery record.\",\n    \"invoice\": \"I-100\",\n    \"order\": \"P-100\"\n  }\n}\n```",
+          "usage": {
+            "prompt_tokens": 361,
+            "generated_tokens": 147,
+            "peak_memory_gb": 1.14570404
+          }
+        },
+        {
+          "task": "explanation",
+          "passed": true,
+          "seconds": 1.2626442080072593,
+          "usage": {
+            "prompt_tokens": 340,
+            "generated_tokens": 113,
+            "peak_memory_gb": 1.14570404
+          },
+          "output": {
+            "verdict": "missing_evidence",
+            "billed": "5000",
+            "supported": "4000",
+            "explanation": "The evidence provided does not confirm that the billed amount exceeds the supported amount, indicating a potential overbilling or fraud.",
+            "citations": [
+              {
+                "document_id": "invoice",
+                "page": 1
+              },
+              {
+                "document_id": "delivery",
+                "page": 1
+              }
+            ]
+          }
+        }
+      ],
+      "automated_contracts_passed": false,
+      "human_explanation_review_required": true
+    }
+  ],
+  "provisional_fastest_passing_configuration": null,
+  "selected_default": null,
+  "selection_requires": "Human review of explanations, model license, representative extraction and measured hardware fit. No model is activated automatically."
+}

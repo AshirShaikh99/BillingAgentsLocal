@@ -1,0 +1,12 @@
+{
+  "crash_exit_code": 17,
+  "recovery_seconds": 0.0618329580174759,
+  "ready_documents": 3,
+  "billed": "5000",
+  "recorded": "4000",
+  "approval_checkpoint_paused": true,
+  "pause_survived_restart": true,
+  "approved_checkpoint_resumed": true,
+  "passed": true,
+  "limitations": "Synthetic structured records, no in-flight OCR or hardware inference. Measures durable database and LangGraph recovery, not real model crash robustness."
+}

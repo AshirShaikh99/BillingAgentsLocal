@@ -1,0 +1,49 @@
+supplier,invoice_description,order_description,label
+Northstar,Oak desk natural finish,"Desk, oak, natural",1
+Northstar,Task chair graphite,Graphite office task chair,1
+Northstar,Adjustable desk lamp,LED task light adjustable,1
+Northstar,Monitor arm single,Single monitor mounting arm,1
+Northstar,Task chair graphite,Oak writing desk,0
+Northstar,Monitor arm single,Dual monitor mounting arm,0
+Northstar,Oak desk natural finish,Walnut meeting table,0
+Northstar,Desk lamp 12W,Desk lamp 24W,0
+Atlas,A4 paper 80gsm box,Copy paper A4 80 gsm carton,1
+Atlas,Black toner HP 410A,HP410A toner cartridge black,1
+Atlas,Blue ballpoint pens pack,Ball point pen blue pack,1
+Atlas,Binder 25mm white,White ring binder 25 mm,1
+Atlas,Black toner HP 410A,HP 410A cyan toner,0
+Atlas,A4 paper 80gsm box,A3 paper 100gsm box,0
+Atlas,Binder 25mm white,White binder 50mm,0
+Atlas,Blue ballpoint pens pack,Stapler metal heavy duty,0
+Harbor,Nitrile gloves medium blue,Blue nitrile examination gloves M,1
+Harbor,Safety goggles clear,Clear lens protective goggles,1
+Harbor,Face mask surgical box,Surgical face masks carton,1
+Harbor,Hand sanitizer 500ml,500 ml sanitising hand gel,1
+Harbor,Nitrile gloves medium blue,Latex gloves large white,0
+Harbor,Hand sanitizer 500ml,Hand sanitizer 100ml,0
+Harbor,Safety goggles clear,Industrial ear defenders,0
+Harbor,Face mask surgical box,Dust mask reusable respirator,0
+Evergreen,Steel bolt M8 x 40,M8 40mm steel hex bolt,1
+Evergreen,Copper cable 2.5mm,2.5 mm copper electrical wire,1
+Evergreen,White paint 5L,Interior paint white 5 litre,1
+Evergreen,Wood screw 4x30,4 x 30mm wood screws,1
+Evergreen,Steel bolt M8 x 40,M10 60mm steel bolt,0
+Evergreen,White paint 5L,White paint 1L,0
+Evergreen,Copper cable 2.5mm,Aluminium wire 4mm,0
+Evergreen,Wood screw 4x30,Steel washer M8,0
+Cedar,Coffee beans 1kg arabica,Arabica whole bean coffee 1000g,1
+Cedar,Green tea 100 bags,100 count green tea bags,1
+Cedar,Oat milk 1L barista,Barista oat drink 1 litre,1
+Cedar,Paper cups 250ml,250 ml disposable paper cups,1
+Cedar,Coffee beans 1kg arabica,Instant coffee 200g,0
+Cedar,Oat milk 1L barista,Whole dairy milk 2L,0
+Cedar,Paper cups 250ml,Paper cups 500ml,0
+Cedar,Green tea 100 bags,Black tea loose leaf,0
+Summit,USB C cable 2m,USB type C charging cord 2 metre,1
+Summit,SSD drive 1TB,Solid state storage 1 TB,1
+Summit,Wireless keyboard UK,UK layout cordless keyboard,1
+Summit,HDMI adapter USB C,USB-C to HDMI display adaptor,1
+Summit,SSD drive 1TB,SSD drive 2TB,0
+Summit,Wireless keyboard UK,Wireless mouse ergonomic,0
+Summit,USB C cable 2m,USB A cable 1m,0
+Summit,HDMI adapter USB C,Ethernet network switch,0

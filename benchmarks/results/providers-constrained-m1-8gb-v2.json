@@ -1,0 +1,124 @@
+{
+  "candidates": [
+    {
+      "config": "examples/settings.benchmark-qwen3.json",
+      "prompt_contract": "compact-schema-v2-constrained",
+      "manifest": {
+        "backend": "mlx",
+        "model": "models/qwen3-0.6b-4bit",
+        "local_directory_exists": true,
+        "download_size_bytes": 351387565,
+        "download_size_status": "Measured local files",
+        "license": "apache-2.0",
+        "license_files": [],
+        "resource_estimate": {
+          "label": "Unvalidated planning estimate, not a tested hardware claim",
+          "weights_on_disk_bytes": 351387565,
+          "working_memory": "Model weights plus KV cache, runtime, OCR and OS overhead. Benchmark the chosen model and context before assuming hardware fit."
+        }
+      },
+      "tasks": [
+        {
+          "task": "extraction",
+          "passed": true,
+          "seconds": 9.26300004199993,
+          "usage": {
+            "output_chunks": 196,
+            "peak_memory_gb": 1.05303572,
+            "decoding": "json_schema"
+          },
+          "output": {
+            "kind": "invoice",
+            "number": "I-100",
+            "supplier": "Example Supply",
+            "supplier_id": null,
+            "order_number": "P-100",
+            "references": [],
+            "currency": "USD",
+            "date": "2026-12-01",
+            "subtotal": "5000.00",
+            "discount": "0",
+            "tax_total": null,
+            "total": "5000.00",
+            "total_evidence": "5000.00",
+            "original_text": "",
+            "raw": {},
+            "lines": [
+              {
+                "sku": "DESK",
+                "description": "Office desk",
+                "quantity": "10",
+                "unit": "each",
+                "unit_price": "500.00",
+                "discount": "0",
+                "tax_rate": "0.00",
+                "tax_amount": "0.00",
+                "line_total": "5000.00",
+                "page": 1,
+                "evidence": "5000.00",
+                "bbox": null,
+                "confidence": null,
+                "raw": {}
+              }
+            ]
+          }
+        },
+        {
+          "task": "tool_selection",
+          "passed": false,
+          "seconds": 1.4543854589999228,
+          "usage": {
+            "output_chunks": 47,
+            "peak_memory_gb": 1.05303572,
+            "decoding": "json_schema"
+          },
+          "output": {
+            "explanation": "The missing delivery record is not available for analysis.",
+            "missing_records": [
+              "missing"
+            ],
+            "citations": [
+              {
+                "document_id": "I-100",
+                "page": 123
+              }
+            ],
+            "tool": "none",
+            "query": ""
+          }
+        },
+        {
+          "task": "explanation",
+          "passed": false,
+          "seconds": 2.273058583999955,
+          "usage": {
+            "output_chunks": 95,
+            "peak_memory_gb": 1.05303572,
+            "decoding": "json_schema"
+          },
+          "output": {
+            "verdict": "missing_evidence",
+            "billed": "5000",
+            "supported": "4000",
+            "explanation": "The evidence provided does not support the claim of overbilling or fraud, as the missing evidence is not proof of delivery evidence or proof of overbilling.",
+            "citations": [
+              {
+                "document_id": "invoice",
+                "page": 1
+              },
+              {
+                "document_id": "delivery",
+                "page": 1
+              }
+            ]
+          }
+        }
+      ],
+      "automated_contracts_passed": false,
+      "human_explanation_review_required": true
+    }
+  ],
+  "provisional_fastest_passing_configuration": null,
+  "selected_default": null,
+  "selection_requires": "Human review of explanations, model license, representative extraction and measured hardware fit. No model is activated automatically."
+}

@@ -1,0 +1,457 @@
+{
+  "dataset_version": "1.0.0",
+  "mode": "rules",
+  "backend": "none",
+  "model": "",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.2 (main, Dec  5 2025, 16:49:16) [Clang 17.0.0 (clang-1700.4.4.1)]",
+  "dependencies": {
+    "langgraph": "1.2.25",
+    "scikit-learn": "1.9.1",
+    "pydantic": "2.14.4",
+    "pypdf": "6.21.4"
+  },
+  "repeats": 3,
+  "cases_passed": 21,
+  "case_runs": 21,
+  "precision": 1.0,
+  "recall": 1.0,
+  "extraction_field_accuracy": null,
+  "latency_seconds": {
+    "median": 0.0349093749828171,
+    "p95": 0.037351292005041614
+  },
+  "peak_process_rss_mb": 189.09375,
+  "peak_child_rss_mb": 4.28125,
+  "results": [
+    {
+      "case": "brief_missing_two_items",
+      "seconds": 0.03782466700067744,
+      "expected_codes": [
+        "undelivered"
+      ],
+      "actual_codes": [
+        "undelivered"
+      ],
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "fully_matched",
+      "seconds": 0.03451691698865034,
+      "expected_codes": [],
+      "actual_codes": [],
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "partial_delivery",
+      "seconds": 0.0342768749978859,
+      "expected_codes": [
+        "undelivered"
+      ],
+      "actual_codes": [
+        "undelivered"
+      ],
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "missing_order_and_deliveries",
+      "seconds": 0.017026249988703057,
+      "expected_codes": [
+        "missing_delivery",
+        "missing_order",
+        "undelivered"
+      ],
+      "actual_codes": [
+        "missing_delivery",
+        "missing_order",
+        "undelivered"
+      ],
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 1,
+      "documents_total": 1,
+      "analysis_failed": false
+    },
+    {
+      "case": "invoice_arithmetic",
+      "seconds": 0.0349093749828171,
+      "expected_codes": [
+        "arithmetic",
+        "undelivered"
+      ],
+      "actual_codes": [
+        "arithmetic",
+        "undelivered"
+      ],
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "price_difference",
+      "seconds": 0.034693833003984764,
+      "expected_codes": [
+        "price_mismatch",
+        "undelivered"
+      ],
+      "actual_codes": [
+        "price_mismatch",
+        "undelivered"
+      ],
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "mixed_currency",
+      "seconds": 0.03680274999351241,
+      "expected_codes": [
+        "currency_mismatch",
+        "missing_delivery",
+        "undelivered"
+      ],
+      "actual_codes": [
+        "currency_mismatch",
+        "missing_delivery",
+        "undelivered"
+      ],
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "brief_missing_two_items",
+      "seconds": 0.037351292005041614,
+      "expected_codes": [
+        "undelivered"
+      ],
+      "actual_codes": [
+        "undelivered"
+      ],
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "fully_matched",
+      "seconds": 0.03552766700158827,
+      "expected_codes": [],
+      "actual_codes": [],
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "partial_delivery",
+      "seconds": 0.035492333001457155,
+      "expected_codes": [
+        "undelivered"
+      ],
+      "actual_codes": [
+        "undelivered"
+      ],
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "missing_order_and_deliveries",
+      "seconds": 0.017462207993958145,
+      "expected_codes": [
+        "missing_delivery",
+        "missing_order",
+        "undelivered"
+      ],
+      "actual_codes": [
+        "missing_delivery",
+        "missing_order",
+        "undelivered"
+      ],
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 1,
+      "documents_total": 1,
+      "analysis_failed": false
+    },
+    {
+      "case": "invoice_arithmetic",
+      "seconds": 0.03510416700737551,
+      "expected_codes": [
+        "arithmetic",
+        "undelivered"
+      ],
+      "actual_codes": [
+        "arithmetic",
+        "undelivered"
+      ],
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "price_difference",
+      "seconds": 0.035258667019661516,
+      "expected_codes": [
+        "price_mismatch",
+        "undelivered"
+      ],
+      "actual_codes": [
+        "price_mismatch",
+        "undelivered"
+      ],
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "mixed_currency",
+      "seconds": 0.03573416598374024,
+      "expected_codes": [
+        "currency_mismatch",
+        "missing_delivery",
+        "undelivered"
+      ],
+      "actual_codes": [
+        "currency_mismatch",
+        "missing_delivery",
+        "undelivered"
+      ],
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "brief_missing_two_items",
+      "seconds": 0.034728958999039605,
+      "expected_codes": [
+        "undelivered"
+      ],
+      "actual_codes": [
+        "undelivered"
+      ],
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "fully_matched",
+      "seconds": 0.03472883300855756,
+      "expected_codes": [],
+      "actual_codes": [],
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "partial_delivery",
+      "seconds": 0.03487716699601151,
+      "expected_codes": [
+        "undelivered"
+      ],
+      "actual_codes": [
+        "undelivered"
+      ],
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "missing_order_and_deliveries",
+      "seconds": 0.018436457990901545,
+      "expected_codes": [
+        "missing_delivery",
+        "missing_order",
+        "undelivered"
+      ],
+      "actual_codes": [
+        "missing_delivery",
+        "missing_order",
+        "undelivered"
+      ],
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 1,
+      "documents_total": 1,
+      "analysis_failed": false
+    },
+    {
+      "case": "invoice_arithmetic",
+      "seconds": 0.036614042008295655,
+      "expected_codes": [
+        "arithmetic",
+        "undelivered"
+      ],
+      "actual_codes": [
+        "arithmetic",
+        "undelivered"
+      ],
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "price_difference",
+      "seconds": 0.03472945900284685,
+      "expected_codes": [
+        "price_mismatch",
+        "undelivered"
+      ],
+      "actual_codes": [
+        "price_mismatch",
+        "undelivered"
+      ],
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    },
+    {
+      "case": "mixed_currency",
+      "seconds": 0.03621799999382347,
+      "expected_codes": [
+        "currency_mismatch",
+        "missing_delivery",
+        "undelivered"
+      ],
+      "actual_codes": [
+        "currency_mismatch",
+        "missing_delivery",
+        "undelivered"
+      ],
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0,
+      "passed": true,
+      "extraction_correct_fields": 0,
+      "extraction_total_fields": 0,
+      "documents_ready": 3,
+      "documents_total": 3,
+      "analysis_failed": false
+    }
+  ],
+  "limitations": [
+    "Synthetic structured fixtures are not a real-world extraction benchmark. Add representative PDFs and golden extractions.",
+    "Language-model explanation quality requires blinded human adjudication; agreement from another model is not ground truth.",
+    "Use a fresh process per mode for meaningful peak memory comparisons.",
+    "These results do not establish M1 8GB performance."
+  ]
+}

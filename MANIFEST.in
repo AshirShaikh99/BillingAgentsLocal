@@ -1,0 +1,9 @@
+include uv.lock Makefile CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md .node-version
+recursive-include web *.json *.html *.ts *.tsx *.css *.svg *.mjs
+prune web/node_modules
+recursive-include scripts *.py
+recursive-include docs *.md *.gif *.svg *.png
+recursive-include examples *.json
+recursive-include datasets *.json *.jsonl *.csv *.md *.pdf
+recursive-include tests *.py
+global-exclude __pycache__ *.py[cod]

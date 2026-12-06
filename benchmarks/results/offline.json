@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "scope": "Structured import, reconciliation, durable review approval, and report export",
+  "network_control": "macOS sandbox-exec: deny network-outbound, plus Python socket connection denial",
+  "hardware": {
+    "cpu": "Apple M1",
+    "ram_bytes": 8589934592
+  },
+  "test": "tests/test_offline.py",
+  "result": "1 passed; no outbound network available",
+  "limits": "Does not establish OCR/model offline readiness; those are measured separately."
+}

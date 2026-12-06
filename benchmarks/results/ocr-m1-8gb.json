@@ -1,0 +1,88 @@
+{
+  "document": "datasets/v1/scans/invoice.pdf",
+  "hardware": {
+    "cpu": "Apple M1",
+    "ram_bytes": 8589934592
+  },
+  "seconds": 22.83036037502461,
+  "passed": false,
+  "checks": {
+    "EXAMPLE SUPPLY": true,
+    "INV-TEST": true,
+    "PO-TEST": true,
+    "5000": true,
+    "DESK1": false
+  },
+  "pages": [
+    {
+      "page": 1,
+      "text": "EXAMPLE SUPPLY INVOICE INV-TEST Purchase order: PO-TEST Date: 2026-12-01 Currency: USD\nSKU Description Qty Unit Total DESKI Office desk 10 500.00 5000.00 price\nSubtotal: 5000.00 Total: 5000.00"
+    }
+  ],
+  "confidence": {
+    "parse_score": null,
+    "layout_score": 0.8536399801572164,
+    "table_score": null,
+    "ocr_score": 0.9472141144276218,
+    "pages": {
+      "1": {
+        "parse_score": null,
+        "layout_score": 0.8536399801572164,
+        "table_score": null,
+        "ocr_score": 0.9472141144276218,
+        "mean_grade": "excellent",
+        "low_grade": "good",
+        "mean_score": 0.9004270472924192,
+        "low_score": 0.8583186868707366
+      }
+    },
+    "mean_grade": "excellent",
+    "low_grade": "good",
+    "mean_score": 0.9004270472924192,
+    "low_score": 0.8583186868707366
+  },
+  "source_blocks": [
+    {
+      "page": 1,
+      "text": "EXAMPLE SUPPLY INVOICE INV-TEST Purchase order: PO-TEST Date: 2026-12-01 Currency: USD",
+      "bbox": {
+        "left": "36.333333333333336",
+        "top": "868.3333333333334",
+        "right": "243.33333333333334",
+        "bottom": "664.6666666666666",
+        "units": "points",
+        "coordinate_system": "bottom_left"
+      }
+    },
+    {
+      "page": 1,
+      "text": "SKU Description Qty Unit Total DESKI Office desk 10 500.00 5000.00 price",
+      "bbox": {
+        "left": "37.333333333333336",
+        "top": "595.3333333333333",
+        "right": "471.3333333333333",
+        "bottom": "530.6666666666667",
+        "units": "points",
+        "coordinate_system": "bottom_left"
+      }
+    },
+    {
+      "page": 1,
+      "text": "Subtotal: 5000.00 Total: 5000.00",
+      "bbox": {
+        "left": "36.666666666666664",
+        "top": "457.3333333333333",
+        "right": "175.33333333333334",
+        "bottom": "348.66666666666663",
+        "units": "points",
+        "coordinate_system": "bottom_left"
+      }
+    }
+  ],
+  "offline_assets": "<local-ocr-assets>",
+  "limitations": "One synthetic scanned page; not a representative accuracy benchmark.",
+  "runtime_succeeded": true,
+  "observed_errors": [
+    "DESK1 was recognized as DESKI; source review/correction is required."
+  ]
+}

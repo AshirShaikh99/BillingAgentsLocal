@@ -1,0 +1,132 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "model": {
+    "backend": "mlx",
+    "model": "models/qwen3-4b-instruct-4bit",
+    "local_directory_exists": true,
+    "download_size_bytes": 2278974184,
+    "download_size_status": "Measured local files",
+    "license": "apache-2.0",
+    "license_files": [],
+    "resource_estimate": {
+      "label": "Unvalidated planning estimate, not a tested hardware claim",
+      "weights_on_disk_bytes": 2278974184,
+      "working_memory": "Model weights plus KV cache, runtime, OCR and OS overhead. Benchmark the chosen model and context before assuming hardware fit."
+    }
+  },
+  "synthetic": true,
+  "identical_source_records": true,
+  "runs": [
+    {
+      "mode": "single_agent",
+      "runtime_passed": true,
+      "facts": {
+        "billed": "5000",
+        "recorded": "4000",
+        "difference": "1000"
+      },
+      "finding_codes": [
+        "undelivered",
+        "undelivered"
+      ],
+      "investigation": {
+        "explanation": "The invoice INV-1042 bills $5000 for goods ordered in PO-2088, with a recorded value of $4000, indicating a $1000 difference. This difference arises because two line items, 'Adjustable desk lamp' (LMP-03) and 'Monitor arm \r\n(single) (ARM-04)', are billed at $600 and $400 respectively but have zero recorded delivery quantities. The delivery record DEL-0916 is missing evidence for these items, as no supporting delivery documentation exists for the 10 units of each. The absence of delivery evidence for these line items is noted in the findings, and the recorded delivery quantity of zero does not confirm non-delivery, only a lack of supporting documentation. No other discrepancies or missing records are identified.",
+        "missing_records": [
+          "delivery record for DEL-0916 containing evidence for LMP-03 and ARM-04"
+        ],
+        "citations": [
+          {
+            "document_id": "source-0",
+            "page": 1
+          },
+          {
+            "document_id": "source-1",
+            "page": 1
+          },
+          {
+            "document_id": "source-2",
+            "page": 1
+          }
+        ],
+        "tool": "none",
+        "query": ""
+      },
+      "review": {
+        "supported": false,
+        "reason": "Independent language-model review was not run. Deterministic checks remain authoritative.",
+        "citations": [],
+        "performed": false
+      },
+      "calls": 1,
+      "explanation_passed_independent_checks": true,
+      "review_performed": false,
+      "durable_human_pause": true,
+      "seconds": 36.05674804099999
+    },
+    {
+      "mode": "multi_agent",
+      "runtime_passed": true,
+      "facts": {
+        "billed": "5000",
+        "recorded": "4000",
+        "difference": "1000"
+      },
+      "finding_codes": [
+        "undelivered",
+        "undelivered"
+      ],
+      "investigation": {
+        "explanation": "The invoice INV-1042 bills $5000 for goods ordered in PO-2088, with a recorded value of $4000, indicating a $1000 difference. This discrepancy arises because two line items, 'Adjustable desk lamp' (LMP-03) and 'Monitor arm \r single' (ARM-04), are billed at $600 and $400 respectively but have zero recorded delivery quantities. The delivery record DEL-0916 is missing evidence for these items, as no supporting delivery documentation exists. The available evidence confirms the invoice and purchase order, but delivery confirmation for these two items is absent. The system identifies a gap in supporting delivery records, which is cited as a warning for missing supporting evidence.",
+        "missing_records": [
+          "delivery confirmation for LMP-03",
+          "delivery confirmation for ARM-04"
+        ],
+        "citations": [
+          {
+            "document_id": "source-0",
+            "page": 1
+          },
+          {
+            "document_id": "source-1",
+            "page": 1
+          },
+          {
+            "document_id": "source-2",
+            "page": 1
+          }
+        ],
+        "tool": "none",
+        "query": ""
+      },
+      "review": {
+        "supported": true,
+        "reason": "The invoice INV-1042 bills $5000 for goods ordered in PO-2088, with a recorded value of $4000, indicating a $1000 difference. This discrepancy is directly attributable to two line items, 'Adjustable desk lamp' (LMP-03) and 'Monitor arm \r single' (ARM-04), which are billed at $600 and $400 respectively but have zero recorded delivery quantities. The absence of delivery confirmation for these items is supported by the missing evidence in delivery record DEL-0916. The explanation correctly identifies the missing delivery records and links the gap to the unsupported billed quantities, consistent with the factual findings and evidence provided.",
+        "citations": [
+          {
+            "document_id": "source-0",
+            "page": 1
+          },
+          {
+            "document_id": "source-1",
+            "page": 1
+          },
+          {
+            "document_id": "source-2",
+            "page": 1
+          }
+        ],
+        "performed": true
+      },
+      "calls": 2,
+      "explanation_passed_independent_checks": true,
+      "review_performed": true,
+      "durable_human_pause": true,
+      "seconds": 62.18390437500011
+    }
+  ],
+  "financial_parity": true,
+  "default": "single_agent",
+  "selection_reason": "Additional model review does not replace independent checks. Keep the simpler default until representative human assessment demonstrates a benefit.",
+  "human_quality_comparison_completed": false,
+  "limitations": "One synthetic case; automated grounding and runtime comparison, not representative model accuracy or human quality assessment."
+}

@@ -1,0 +1,98 @@
+{
+  "synthetic": true,
+  "config": {
+    "max_context_characters": 48000,
+    "policy": {
+      "version": "1.0",
+      "rounding": "half_up",
+      "currency_minor_units": {
+        "JPY": 0,
+        "KRW": 0,
+        "KWD": 3,
+        "BHD": 3
+      },
+      "amount_tolerance": "0.01",
+      "price_tolerance": "0.00",
+      "quantity_tolerance": "0.0000",
+      "tax_tolerance": "0.01",
+      "unit_aliases": {
+        "ea": "each",
+        "each": "each",
+        "unit": "each",
+        "units": "each",
+        "pc": "each",
+        "pcs": "each",
+        "piece": "each",
+        "pieces": "each"
+      }
+    },
+    "voice_model": null,
+    "piper_model": null,
+    "backend": "mlx",
+    "model": "models/qwen3-0.6b-4bit",
+    "model_url": "http://127.0.0.1:8080/v1",
+    "structured_outputs": true,
+    "low_memory": true,
+    "ocr": true,
+    "ocr_artifacts": "<local-ocr-assets>",
+    "matcher_path": null,
+    "max_calls": 5,
+    "max_tokens": 1536,
+    "job_timeout": 600,
+    "inference_timeout": 180,
+    "mode": "rules"
+  },
+  "automatic_extraction_qualified": false,
+  "human_correction_simulated": true,
+  "initial_extraction_state": "needs_input",
+  "initial_extraction_error": "Line 1: description does not appear in source quote; Line 1: quantity or unit price does not appear in the evidence quote",
+  "automatic_candidate": {
+    "kind": "invoice",
+    "number": "PO-TEST",
+    "supplier": "EXAMPLE SUPPLY",
+    "supplier_id": null,
+    "order_number": "PO-TEST",
+    "references": [],
+    "currency": "USD",
+    "date": "2026-12-01",
+    "subtotal": "5000.00",
+    "discount": "0",
+    "tax_total": null,
+    "total": "5000.00",
+    "total_evidence": "5000.00",
+    "original_text": "EXAMPLE SUPPLY INVOICE INV-TEST Purchase order: PO-TEST Date: 2026-12-01 Currency: USD\nSKU Description Qty Unit Total DESKI Office desk 10 500.00 5000.00 price\nSubtotal: 5000.00 Total: 5000.00",
+    "raw": {},
+    "lines": [
+      {
+        "sku": "DESKI",
+        "description": "Office desk",
+        "quantity": "10",
+        "unit": "unit",
+        "unit_price": "500.00",
+        "discount": "0.00",
+        "tax_rate": "0.00",
+        "tax_amount": "0.00",
+        "line_total": "5000.00",
+        "page": 1,
+        "evidence": "5000.00",
+        "bbox": {
+          "left": "37.333333333333336",
+          "top": "595.3333333333333",
+          "right": "471.3333333333333",
+          "bottom": "530.6666666666667",
+          "units": "points",
+          "coordinate_system": "bottom_left"
+        },
+        "confidence": null,
+        "raw": {}
+      }
+    ]
+  },
+  "passed": true,
+  "billed": "5000",
+  "recorded": "4000.0",
+  "difference": "1000.0",
+  "report_approved": true,
+  "source_documents": 3,
+  "seconds": 43.437930208000125
+}

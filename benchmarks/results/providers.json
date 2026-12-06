@@ -1,0 +1,46 @@
+{
+  "candidates": [
+    {
+      "config": "examples/settings.benchmark-small.json",
+      "manifest": {
+        "backend": "mlx",
+        "model": "models/qwen-0.5b-4bit",
+        "local_directory_exists": true,
+        "download_size_bytes": 289602422,
+        "download_size_status": "Measured local files",
+        "license": "apache-2.0",
+        "license_files": [],
+        "resource_estimate": {
+          "label": "Unvalidated planning estimate, not a tested hardware claim",
+          "weights_on_disk_bytes": 289602422,
+          "working_memory": "Model weights plus KV cache, runtime, OCR and OS overhead. Benchmark the chosen model and context before assuming hardware fit."
+        }
+      },
+      "tasks": [
+        {
+          "task": "extraction",
+          "passed": false,
+          "seconds": 1.4655114999914076,
+          "error": "[metal::load_device] No Metal device available. This typically occurs in headless, sandboxed, or virtualized macOS sessions where the GPU is not accessible."
+        },
+        {
+          "task": "tool_selection",
+          "passed": false,
+          "seconds": 1.4608351250062697,
+          "error": "[metal::load_device] No Metal device available. This typically occurs in headless, sandboxed, or virtualized macOS sessions where the GPU is not accessible."
+        },
+        {
+          "task": "explanation",
+          "passed": false,
+          "seconds": 1.426061666017631,
+          "error": "[metal::load_device] No Metal device available. This typically occurs in headless, sandboxed, or virtualized macOS sessions where the GPU is not accessible."
+        }
+      ],
+      "automated_contracts_passed": false,
+      "human_explanation_review_required": true
+    }
+  ],
+  "provisional_fastest_passing_configuration": null,
+  "selected_default": null,
+  "selection_requires": "Human review of explanations, model license, representative extraction and measured hardware fit. No model is activated automatically."
+}

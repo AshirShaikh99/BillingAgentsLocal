@@ -1,0 +1,50 @@
+[
+  {
+    "benchmark": "rules.json \u00b7 21/21 synthetic case runs passed",
+    "platform": "macOS 26.6.2 \u00b7 Apple M1 \u00b7 8 GB",
+    "backend": "none",
+    "limitations": "Synthetic structured records; excludes OCR and model startup."
+  },
+  {
+    "benchmark": "recovery.json \u00b7 crash, restart and approval resume passed",
+    "platform": "macOS 26.6.2 \u00b7 Apple M1 \u00b7 8 GB",
+    "backend": "none",
+    "limitations": "Structured records and persisted LangGraph approval; no in-flight model crash."
+  },
+  {
+    "benchmark": "offline.json \u00b7 core processing passed with outbound networking denied",
+    "platform": "macOS 26.6.2 \u00b7 Apple M1 \u00b7 8 GB",
+    "backend": "none",
+    "limitations": "Does not establish every model's offline readiness."
+  },
+  {
+    "benchmark": "ocr-m1-8gb.json \u00b7 runtime passed; identifier accuracy failed",
+    "platform": "macOS 26.6.2 \u00b7 Apple M1 \u00b7 8 GB",
+    "backend": "Docling / EasyOCR",
+    "limitations": "One synthetic scanned page, 22.83 seconds; DESK1 became DESKI."
+  },
+  {
+    "benchmark": "local-pipeline.json \u00b7 OCR, correction, approval and export passed",
+    "platform": "macOS 26.6.2 \u00b7 Apple M1 \u00b7 8 GB",
+    "backend": "MLX / Docling",
+    "limitations": "43.44 seconds; simulated human correction, deterministic investigation."
+  },
+  {
+    "benchmark": "voice-smoke.json \u00b7 local TTS and Whisper passed",
+    "platform": "macOS 26.6.2 \u00b7 Apple M1 \u00b7 8 GB",
+    "backend": "Whisper base / native macOS speech",
+    "limitations": "One synthetic utterance, 5.87 seconds; not representative speech accuracy."
+  },
+  {
+    "benchmark": "worker-soak.json \u00b7 59 restart/review/export cycles passed",
+    "platform": "macOS 26.6.2 \u00b7 Apple M1 \u00b7 8 GB",
+    "backend": "none",
+    "limitations": "121.65 seconds, 177 synthetic records; not a multi-day or native inference soak."
+  },
+  {
+    "benchmark": "providers-qwen3-4b.json \u00b7 extraction, tool selection and explanation checks passed",
+    "platform": "macOS 26.6.2 \u00b7 Apple M1 \u00b7 8 GB",
+    "backend": "MLX / Qwen3-4B-Instruct-2507 4-bit",
+    "limitations": "Three synthetic tasks, approximately 2.98 GB measured MLX peak memory; not representative extraction accuracy."
+  }
+]

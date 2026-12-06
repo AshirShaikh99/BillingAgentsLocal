@@ -1,0 +1,87 @@
+{
+  "candidates": [
+    {
+      "config": "examples/settings.benchmark-qwen3.json",
+      "prompt_contract": "compact-schema-v2-constrained",
+      "manifest": {
+        "backend": "mlx",
+        "model": "models/qwen3-0.6b-4bit",
+        "local_directory_exists": true,
+        "download_size_bytes": 351387565,
+        "download_size_status": "Measured local files",
+        "license": "apache-2.0",
+        "license_files": [],
+        "resource_estimate": {
+          "label": "Unvalidated planning estimate, not a tested hardware claim",
+          "weights_on_disk_bytes": 351387565,
+          "working_memory": "Model weights plus KV cache, runtime, OCR and OS overhead. Benchmark the chosen model and context before assuming hardware fit."
+        }
+      },
+      "tasks": [
+        {
+          "task": "extraction",
+          "passed": false,
+          "seconds": 61.67077229099982,
+          "error": "Failed to build DFA number of DFA states exceeds limit of 2147483647",
+          "raw_output": null,
+          "usage": {}
+        },
+        {
+          "task": "tool_selection",
+          "passed": true,
+          "seconds": 45.46521487500013,
+          "usage": {
+            "output_chunks": 93,
+            "peak_memory_gb": 0.726222648,
+            "decoding": "json_schema"
+          },
+          "output": {
+            "explanation": "The missing evidence includes a delivery record for the invoice I-100, order P-100, and the missing record is the delivery record. No other records are provided for the missing evidence.",
+            "missing_records": [
+              "delivery record"
+            ],
+            "citations": [
+              {
+                "document_id": "I-100",
+                "page": 1
+              }
+            ],
+            "tool": "search_documents",
+            "query": "missing delivery record"
+          }
+        },
+        {
+          "task": "explanation",
+          "passed": false,
+          "seconds": 3.979425375000119,
+          "usage": {
+            "output_chunks": 90,
+            "peak_memory_gb": 0.742082828,
+            "decoding": "json_schema"
+          },
+          "output": {
+            "verdict": "missing_evidence",
+            "billed": "5000",
+            "supported": "4000",
+            "explanation": "The evidence provided does not support the claim of overbilling or fraud, as the missing evidence is not proof of delivery evidence.",
+            "citations": [
+              {
+                "document_id": "invoice",
+                "page": 1
+              },
+              {
+                "document_id": "delivery",
+                "page": 1
+              }
+            ]
+          }
+        }
+      ],
+      "automated_contracts_passed": false,
+      "human_explanation_review_required": true
+    }
+  ],
+  "provisional_fastest_passing_configuration": null,
+  "selected_default": null,
+  "selection_requires": "Human review of explanations, model license, representative extraction and measured hardware fit. No model is activated automatically."
+}

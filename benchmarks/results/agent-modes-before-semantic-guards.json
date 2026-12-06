@@ -1,0 +1,131 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "model": {
+    "backend": "mlx",
+    "model": "models/qwen3-4b-instruct-4bit",
+    "local_directory_exists": true,
+    "download_size_bytes": 2278974184,
+    "download_size_status": "Measured local files",
+    "license": "apache-2.0",
+    "license_files": [],
+    "resource_estimate": {
+      "label": "Unvalidated planning estimate, not a tested hardware claim",
+      "weights_on_disk_bytes": 2278974184,
+      "working_memory": "Model weights plus KV cache, runtime, OCR and OS overhead. Benchmark the chosen model and context before assuming hardware fit."
+    }
+  },
+  "synthetic": true,
+  "identical_source_records": true,
+  "runs": [
+    {
+      "mode": "single_agent",
+      "runtime_passed": true,
+      "facts": {
+        "billed": "5000",
+        "recorded": "4000",
+        "difference": "1000"
+      },
+      "finding_codes": [
+        "undelivered",
+        "undelivered"
+      ],
+      "investigation": {
+        "explanation": "The invoice INV-1042 from Northstar Supply Co. bills $5,000, with a recorded amount of $4,000, resulting in a $1,000 difference. This difference is due to the absence of delivery evidence for two line items: 'Adjustable desk lamp' (10 units) and 'Monitor arm \n(single)' (10 units), both of which have a billed quantity of 10 but zero delivered units. The records confirm these items are missing supporting delivery documentation. The discrepancy in the recorded amount is not due to pricing or tax errors, as all line items have zero tax and no discounts. The missing delivery records for these two SKUs are the only identified gaps in evidence.",
+        "missing_records": [
+          "DEL-0916"
+        ],
+        "citations": [
+          {
+            "document_id": "source-0",
+            "page": 1
+          },
+          {
+            "document_id": "source-1",
+            "page": 1
+          },
+          {
+            "document_id": "source-2",
+            "page": 1
+          }
+        ],
+        "tool": "none",
+        "query": ""
+      },
+      "review": {
+        "supported": false,
+        "reason": "Independent language-model review was not run. Deterministic checks remain authoritative.",
+        "citations": [],
+        "performed": false
+      },
+      "calls": 1,
+      "explanation_passed_independent_checks": true,
+      "review_performed": false,
+      "durable_human_pause": true,
+      "seconds": 32.16592750000018
+    },
+    {
+      "mode": "multi_agent",
+      "runtime_passed": true,
+      "facts": {
+        "billed": "5000",
+        "recorded": "4000",
+        "difference": "1000"
+      },
+      "finding_codes": [
+        "undelivered",
+        "undelivered"
+      ],
+      "investigation": {
+        "explanation": "The invoice INV-1042 from Northstar Supply Co. bills $5,000, with a recorded amount of $4,000, resulting in a $1,000 difference. This difference is due to the absence of delivery evidence for two line items: 'Adjustable desk lamp' (10 units) and 'Monitor arm \n(single)' (10 units), both of which have a billed quantity of 10 but zero delivered units. The supporting delivery records for these items are missing, as evidenced by the 'undelivered' findings citing no delivery records. The discrepancy in the recorded amount is not due to pricing or tax issues, as all line items have zero tax and no discounts. The missing records for delivery of these items prevent validation of the billed quantities.",
+        "missing_records": [
+          "DEL-0916"
+        ],
+        "citations": [
+          {
+            "document_id": "source-0",
+            "page": 1
+          },
+          {
+            "document_id": "source-1",
+            "page": 1
+          },
+          {
+            "document_id": "source-2",
+            "page": 1
+          }
+        ],
+        "tool": "none",
+        "query": ""
+      },
+      "review": {
+        "supported": true,
+        "reason": "The invoice INV-1042 bills $5,000 with a recorded amount of $4,000, creating a $1,000 difference. This difference is directly attributable to the absence of delivery evidence for 'Adjustable desk lamp' and 'Monitor arm \n(single)', both billed at 10 units but delivered as 0. The findings confirm no delivery records exist for these items, and the invoice lines show zero delivered units. All line items have zero tax and no discounts, so the discrepancy is not due to pricing or tax. The explanation correctly identifies the missing delivery records (DEL-0916) as the root cause and aligns with the factual findings.",
+        "citations": [
+          {
+            "document_id": "source-0",
+            "page": 1
+          },
+          {
+            "document_id": "source-1",
+            "page": 1
+          },
+          {
+            "document_id": "source-2",
+            "page": 1
+          }
+        ],
+        "performed": true
+      },
+      "calls": 2,
+      "explanation_passed_independent_checks": true,
+      "review_performed": true,
+      "durable_human_pause": true,
+      "seconds": 60.818622167000285
+    }
+  ],
+  "financial_parity": true,
+  "default": "single_agent",
+  "selection_reason": "Additional model review does not replace independent checks. Keep the simpler default until representative human assessment demonstrates a benefit.",
+  "human_quality_comparison_completed": false,
+  "limitations": "One synthetic case; automated grounding and runtime comparison, not representative model accuracy or human quality assessment."
+}

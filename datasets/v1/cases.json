@@ -1,0 +1,751 @@
+{
+  "version": "1.0.0",
+  "provenance": "Human-authored synthetic fixtures. Not representative production data.",
+  "cases": [
+    {
+      "name": "brief_missing_two_items",
+      "documents": [
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "invoice",
+          "number": "INV-1042",
+          "total": "5000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            },
+            {
+              "sku": "LMP-03",
+              "description": "Adjustable desk lamp",
+              "quantity": "10",
+              "unit_price": "60",
+              "page": 1
+            },
+            {
+              "sku": "ARM-04",
+              "description": "Monitor arm \u00b7 single",
+              "quantity": "10",
+              "unit_price": "40",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "purchase_order",
+          "number": "PO-2088",
+          "total": "5000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            },
+            {
+              "sku": "LMP-03",
+              "description": "Adjustable desk lamp",
+              "quantity": "10",
+              "unit_price": "60",
+              "page": 1
+            },
+            {
+              "sku": "ARM-04",
+              "description": "Monitor arm \u00b7 single",
+              "quantity": "10",
+              "unit_price": "40",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "delivery",
+          "number": "DEL-0916",
+          "total": "4000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "expected_codes": [
+        "undelivered"
+      ]
+    },
+    {
+      "name": "fully_matched",
+      "documents": [
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "invoice",
+          "number": "INV-1042",
+          "total": "5000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            },
+            {
+              "sku": "LMP-03",
+              "description": "Adjustable desk lamp",
+              "quantity": "10",
+              "unit_price": "60",
+              "page": 1
+            },
+            {
+              "sku": "ARM-04",
+              "description": "Monitor arm \u00b7 single",
+              "quantity": "10",
+              "unit_price": "40",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "purchase_order",
+          "number": "PO-2088",
+          "total": "5000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            },
+            {
+              "sku": "LMP-03",
+              "description": "Adjustable desk lamp",
+              "quantity": "10",
+              "unit_price": "60",
+              "page": 1
+            },
+            {
+              "sku": "ARM-04",
+              "description": "Monitor arm \u00b7 single",
+              "quantity": "10",
+              "unit_price": "40",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "delivery",
+          "number": "DEL-0916",
+          "total": "5000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            },
+            {
+              "sku": "LMP-03",
+              "description": "Adjustable desk lamp",
+              "quantity": "10",
+              "unit_price": "60",
+              "page": 1
+            },
+            {
+              "sku": "ARM-04",
+              "description": "Monitor arm \u00b7 single",
+              "quantity": "10",
+              "unit_price": "40",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "expected_codes": []
+    },
+    {
+      "name": "partial_delivery",
+      "documents": [
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "invoice",
+          "number": "INV-1042",
+          "total": "5000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            },
+            {
+              "sku": "LMP-03",
+              "description": "Adjustable desk lamp",
+              "quantity": "10",
+              "unit_price": "60",
+              "page": 1
+            },
+            {
+              "sku": "ARM-04",
+              "description": "Monitor arm \u00b7 single",
+              "quantity": "10",
+              "unit_price": "40",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "purchase_order",
+          "number": "PO-2088",
+          "total": "5000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            },
+            {
+              "sku": "LMP-03",
+              "description": "Adjustable desk lamp",
+              "quantity": "10",
+              "unit_price": "60",
+              "page": 1
+            },
+            {
+              "sku": "ARM-04",
+              "description": "Monitor arm \u00b7 single",
+              "quantity": "10",
+              "unit_price": "40",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "delivery",
+          "number": "DEL-0916",
+          "total": "2500",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "5",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "5",
+              "unit_price": "150",
+              "page": 1
+            },
+            {
+              "sku": "LMP-03",
+              "description": "Adjustable desk lamp",
+              "quantity": "5",
+              "unit_price": "60",
+              "page": 1
+            },
+            {
+              "sku": "ARM-04",
+              "description": "Monitor arm \u00b7 single",
+              "quantity": "5",
+              "unit_price": "40",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "expected_codes": [
+        "undelivered"
+      ]
+    },
+    {
+      "name": "missing_order_and_deliveries",
+      "documents": [
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "invoice",
+          "number": "INV-1042",
+          "total": "5000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            },
+            {
+              "sku": "LMP-03",
+              "description": "Adjustable desk lamp",
+              "quantity": "10",
+              "unit_price": "60",
+              "page": 1
+            },
+            {
+              "sku": "ARM-04",
+              "description": "Monitor arm \u00b7 single",
+              "quantity": "10",
+              "unit_price": "40",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "expected_codes": [
+        "missing_order",
+        "missing_delivery",
+        "undelivered"
+      ]
+    },
+    {
+      "name": "invoice_arithmetic",
+      "documents": [
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "invoice",
+          "number": "INV-1042",
+          "total": "5100",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            },
+            {
+              "sku": "LMP-03",
+              "description": "Adjustable desk lamp",
+              "quantity": "10",
+              "unit_price": "60",
+              "page": 1
+            },
+            {
+              "sku": "ARM-04",
+              "description": "Monitor arm \u00b7 single",
+              "quantity": "10",
+              "unit_price": "40",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "purchase_order",
+          "number": "PO-2088",
+          "total": "5000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            },
+            {
+              "sku": "LMP-03",
+              "description": "Adjustable desk lamp",
+              "quantity": "10",
+              "unit_price": "60",
+              "page": 1
+            },
+            {
+              "sku": "ARM-04",
+              "description": "Monitor arm \u00b7 single",
+              "quantity": "10",
+              "unit_price": "40",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "delivery",
+          "number": "DEL-0916",
+          "total": "4000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "expected_codes": [
+        "arithmetic",
+        "undelivered"
+      ]
+    },
+    {
+      "name": "price_difference",
+      "documents": [
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "invoice",
+          "number": "INV-1042",
+          "total": "5100",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "260",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            },
+            {
+              "sku": "LMP-03",
+              "description": "Adjustable desk lamp",
+              "quantity": "10",
+              "unit_price": "60",
+              "page": 1
+            },
+            {
+              "sku": "ARM-04",
+              "description": "Monitor arm \u00b7 single",
+              "quantity": "10",
+              "unit_price": "40",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "purchase_order",
+          "number": "PO-2088",
+          "total": "5000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            },
+            {
+              "sku": "LMP-03",
+              "description": "Adjustable desk lamp",
+              "quantity": "10",
+              "unit_price": "60",
+              "page": 1
+            },
+            {
+              "sku": "ARM-04",
+              "description": "Monitor arm \u00b7 single",
+              "quantity": "10",
+              "unit_price": "40",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "delivery",
+          "number": "DEL-0916",
+          "total": "4000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "expected_codes": [
+        "price_mismatch",
+        "undelivered"
+      ]
+    },
+    {
+      "name": "mixed_currency",
+      "documents": [
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "invoice",
+          "number": "INV-1042",
+          "total": "5000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            },
+            {
+              "sku": "LMP-03",
+              "description": "Adjustable desk lamp",
+              "quantity": "10",
+              "unit_price": "60",
+              "page": 1
+            },
+            {
+              "sku": "ARM-04",
+              "description": "Monitor arm \u00b7 single",
+              "quantity": "10",
+              "unit_price": "40",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "USD",
+          "date": "2026-11-24",
+          "kind": "purchase_order",
+          "number": "PO-2088",
+          "total": "5000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            },
+            {
+              "sku": "LMP-03",
+              "description": "Adjustable desk lamp",
+              "quantity": "10",
+              "unit_price": "60",
+              "page": 1
+            },
+            {
+              "sku": "ARM-04",
+              "description": "Monitor arm \u00b7 single",
+              "quantity": "10",
+              "unit_price": "40",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "supplier": "Northstar Supply Co.",
+          "order_number": "PO-2088",
+          "currency": "EUR",
+          "date": "2026-11-24",
+          "kind": "delivery",
+          "number": "DEL-0916",
+          "total": "4000",
+          "lines": [
+            {
+              "sku": "DSK-01",
+              "description": "Oak desk \u00b7 natural finish",
+              "quantity": "10",
+              "unit_price": "250",
+              "page": 1
+            },
+            {
+              "sku": "CHR-02",
+              "description": "Task chair \u00b7 graphite",
+              "quantity": "10",
+              "unit_price": "150",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "expected_codes": [
+        "currency_mismatch",
+        "missing_delivery",
+        "undelivered"
+      ]
+    }
+  ]
+}

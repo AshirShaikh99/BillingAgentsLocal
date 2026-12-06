@@ -1,0 +1,46 @@
+{
+  "candidates": [
+    {
+      "config": "examples/settings.benchmark-small.json",
+      "manifest": {
+        "backend": "mlx",
+        "model": "models/qwen-0.5b-4bit",
+        "local_directory_exists": true,
+        "download_size_bytes": 289602422,
+        "download_size_status": "Measured local files",
+        "license": "apache-2.0",
+        "license_files": [],
+        "resource_estimate": {
+          "label": "Unvalidated planning estimate, not a tested hardware claim",
+          "weights_on_disk_bytes": 289602422,
+          "working_memory": "Model weights plus KV cache, runtime, OCR and OS overhead. Benchmark the chosen model and context before assuming hardware fit."
+        }
+      },
+      "tasks": [
+        {
+          "task": "extraction",
+          "passed": false,
+          "seconds": 14.4775001250091,
+          "error": "12 validation errors for Document\nkind\n  Field required [type=missing, input_value={'BoundingBox': {'left': ...otal 5000.00. Page 1.'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nnumber\n  Field required [type=missing, input_value={'BoundingBox': {'left': ...otal 5000.00. Page 1.'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nsupplier\n  Field required [type=missing, input_value={'BoundingBox': {'left': ...otal 5000.00. Page 1.'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\norder_number\n  Field required [type=missing, input_value={'BoundingBox': {'left': ...otal 5000.00. Page 1.'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ncurrency\n  Field required [type=missing, input_value={'BoundingBox': {'left': ...otal 5000.00. Page 1.'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\ndate\n  Field required [type=missing, input_value={'BoundingBox': {'left': ...otal 5000.00. Page 1.'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nlines\n  Field required [type=missing, input_value={'BoundingBox': {'left': ...otal 5000.00. Page 1.'}}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nBoundingBox\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'left': 100, 'top': 100,...eft', 'units': 'points'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\nDocument\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'kind': 'invoice', 'numb...tal 5000.00. Page 1.'}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\nConfidence\n  Extra inputs are not permitted [type=extra_forbidden, input_value=1, input_type=int]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\nRaw\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'text': 'Invoice I-100. ...total 5000.00. Page 1.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden\nLine\n  Extra inputs are not permitted [type=extra_forbidden, input_value={'sku': 'D-100', 'descrip...total 5000.00. Page 1.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/extra_forbidden"
+        },
+        {
+          "task": "tool_selection",
+          "passed": false,
+          "seconds": 0.7340078330016695,
+          "error": "1 validation error for Investigation\ncitations.0\n  Input should be a valid dictionary or instance of Citation [type=model_type, input_value='none', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/model_type"
+        },
+        {
+          "task": "explanation",
+          "passed": false,
+          "seconds": 0.9145923329924699,
+          "error": "1 validation error for Explanation\nverdict\n  String should match pattern '^missing_evidence$' [type=string_pattern_mismatch, input_value='missing evidence', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_pattern_mismatch"
+        }
+      ],
+      "automated_contracts_passed": false,
+      "human_explanation_review_required": true
+    }
+  ],
+  "provisional_fastest_passing_configuration": null,
+  "selected_default": null,
+  "selection_requires": "Human review of explanations, model license, representative extraction and measured hardware fit. No model is activated automatically."
+}

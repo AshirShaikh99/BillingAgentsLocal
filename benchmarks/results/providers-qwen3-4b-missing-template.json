@@ -1,0 +1,53 @@
+{
+  "candidates": [
+    {
+      "config": "examples/settings.benchmark-qwen3-4b.json",
+      "prompt_contract": "compact-schema-v3-source-grounded",
+      "manifest": {
+        "backend": "mlx",
+        "model": "models/qwen3-4b-instruct-4bit",
+        "local_directory_exists": true,
+        "download_size_bytes": 2278970044,
+        "download_size_status": "Measured local files",
+        "license": "apache-2.0",
+        "license_files": [],
+        "resource_estimate": {
+          "label": "Unvalidated planning estimate, not a tested hardware claim",
+          "weights_on_disk_bytes": 2278970044,
+          "working_memory": "Model weights plus KV cache, runtime, OCR and OS overhead. Benchmark the chosen model and context before assuming hardware fit."
+        }
+      },
+      "tasks": [
+        {
+          "task": "extraction",
+          "passed": false,
+          "seconds": 17.521166042000004,
+          "error": "Cannot use chat template functions because tokenizer.chat_template is not set and no template argument was passed! For information about writing templates and setting the tokenizer.chat_template attribute, please see the documentation at https://huggingface.co/docs/transformers/main/en/chat_templating",
+          "raw_output": null,
+          "usage": {}
+        },
+        {
+          "task": "tool_selection",
+          "passed": false,
+          "seconds": 8.216651084000205,
+          "error": "Cannot use chat template functions because tokenizer.chat_template is not set and no template argument was passed! For information about writing templates and setting the tokenizer.chat_template attribute, please see the documentation at https://huggingface.co/docs/transformers/main/en/chat_templating",
+          "raw_output": null,
+          "usage": {}
+        },
+        {
+          "task": "explanation",
+          "passed": false,
+          "seconds": 6.797538124999846,
+          "error": "Cannot use chat template functions because tokenizer.chat_template is not set and no template argument was passed! For information about writing templates and setting the tokenizer.chat_template attribute, please see the documentation at https://huggingface.co/docs/transformers/main/en/chat_templating",
+          "raw_output": null,
+          "usage": {}
+        }
+      ],
+      "automated_contracts_passed": false,
+      "human_explanation_review_required": true
+    }
+  ],
+  "provisional_fastest_passing_configuration": null,
+  "selected_default": null,
+  "selection_requires": "Human review of explanations, model license, representative extraction and measured hardware fit. No model is activated automatically."
+}

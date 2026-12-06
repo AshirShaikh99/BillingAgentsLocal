@@ -1,0 +1,122 @@
+{
+  "synthetic": true,
+  "config": {
+    "max_context_characters": 48000,
+    "policy": {
+      "version": "1.0",
+      "rounding": "half_up",
+      "currency_minor_units": {
+        "JPY": 0,
+        "KRW": 0,
+        "KWD": 3,
+        "BHD": 3
+      },
+      "amount_tolerance": "0.01",
+      "price_tolerance": "0.00",
+      "quantity_tolerance": "0.0000",
+      "tax_tolerance": "0.01",
+      "unit_aliases": {
+        "ea": "each",
+        "each": "each",
+        "unit": "each",
+        "units": "each",
+        "pc": "each",
+        "pcs": "each",
+        "piece": "each",
+        "pieces": "each"
+      }
+    },
+    "voice_model": null,
+    "piper_model": null,
+    "backend": "mlx",
+    "model": "models/qwen3-4b-instruct-4bit",
+    "model_url": "http://127.0.0.1:8080/v1",
+    "structured_outputs": true,
+    "low_memory": true,
+    "ocr_device": "cpu",
+    "ocr_threads": 2,
+    "ocr_timeout": 180,
+    "ocr": true,
+    "ocr_artifacts": "<local-ocr-assets>",
+    "matcher_path": null,
+    "max_calls": 5,
+    "max_tokens": 2048,
+    "job_timeout": 900,
+    "inference_timeout": 300,
+    "mode": "multi_agent"
+  },
+  "automatic_extraction_qualified": false,
+  "human_correction_simulated": true,
+  "initial_extraction_state": "needs_input",
+  "initial_extraction_error": "5 validation errors for Document\ndiscount\n  Input should be a valid decimal [type=decimal_parsing, input_value='null', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing\ntax_total\n  Input should be a valid decimal [type=decimal_parsing, input_value='null', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing\nlines.0.discount\n  Input should be a valid decimal [type=decimal_parsing, input_value='null', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing\nlines.0.tax_rate\n  Input should be a valid decimal [type=decimal_parsing, input_value='null', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing\nlines.0.tax_amount\n  Input should be a valid decimal [type=decimal_parsing, input_value='null', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing",
+  "automatic_candidate": null,
+  "question": {
+    "answer": "The available delivery records support a partial delivery of 8 office desks out of 10 billed, with 2 units lacking supporting delivery evidence. The difference of $1000 between the billed and recorded amounts is attributable to the undelivered items. The missing evidence is the delivery documentation for the 2 undelivered desks.",
+    "citations": [
+      {
+        "document_id": "ff3f320a87234bcfb624e28c2a9730f2",
+        "page": 1,
+        "number": "INV-TEST"
+      },
+      {
+        "document_id": "2c63d614dadb40afb82020d29f1781d9",
+        "page": 1,
+        "number": "PO-TEST"
+      },
+      {
+        "document_id": "049e17f836db4546b8a6b286e8486457",
+        "page": 1,
+        "number": "DEL-TEST"
+      }
+    ],
+    "method": "local_model"
+  },
+  "passed": true,
+  "billed": "5000",
+  "recorded": "4000.0",
+  "difference": "1000.0",
+  "report_approved": true,
+  "source_documents": 3,
+  "investigation": {
+    "explanation": "The invoice records indicate a partial delivery of 8 office desks out of 10 billed, with 2 units lacking supporting delivery evidence. The difference of $1000 between billed and recorded amounts is attributable to undelivered items. No additional invoice or delivery records beyond the provided document IDs are referenced. The missing evidence is the delivery documentation for the 2 undelivered desks.",
+    "missing_records": [
+      "049e17f836db4546b8a6b286e8486457"
+    ],
+    "citations": [
+      {
+        "document_id": "ff3f320a87234bcfb624e28c2a9730f2",
+        "page": 1
+      },
+      {
+        "document_id": "2c63d614dadb40afb82020d29f1781d9",
+        "page": 1
+      },
+      {
+        "document_id": "049e17f836db4546b8a6b286e8486457",
+        "page": 1
+      }
+    ],
+    "tool": "none",
+    "query": ""
+  },
+  "review": {
+    "supported": true,
+    "reason": "The invoice records indicate a partial delivery of 8 office desks out of 10 billed, with 2 units lacking supporting delivery evidence. The difference of $1000 between billed and recorded amounts is attributable to undelivered items. No additional invoice or delivery records beyond the provided document IDs are referenced. The missing evidence is the delivery documentation for the 2 undelivered desks.",
+    "citations": [
+      {
+        "document_id": "ff3f320a87234bcfb624e28c2a9730f2",
+        "page": 1
+      },
+      {
+        "document_id": "2c63d614dadb40afb82020d29f1781d9",
+        "page": 1
+      },
+      {
+        "document_id": "049e17f836db4546b8a6b286e8486457",
+        "page": 1
+      }
+    ],
+    "performed": true
+  },
+  "seconds": 146.6278165419999
+}
