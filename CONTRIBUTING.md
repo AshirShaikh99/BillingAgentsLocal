@@ -16,7 +16,9 @@ Useful first contributions include clearer setup instructions, keyboard accessib
 
 Install Python 3.11+ and Node 24+, then run `uv sync --locked --extra dev` and `npm --prefix web ci`. Run `uv run pytest -q`, `uv run ruff check .`, `uv run ruff format --check .`, `npm --prefix web test`, `npm --prefix web run format:check`, and `npm --prefix web run build` before submitting changes. The HTTP streaming integration test opens a loopback port. Optional model validation needs separately downloaded local assets.
 
-Use `uv run --no-sync invoice --no-browser` for the backend and `npm --prefix web run dev` for the frontend development server. Use a separate synthetic workspace for development. The frontend proxies `/api` to the local backend.
+Use a separate synthetic workspace for development. The frontend uses **Next.js App Router**. For hot reload, launch the backend with `INVOICE_DEV_ORIGIN=http://127.0.0.1:3000 uv run --no-sync invoice --no-browser` (POSIX shell), then run `npm --prefix web run dev` in a second terminal and open `http://127.0.0.1:3000`. In PowerShell, set `$env:INVOICE_DEV_ORIGIN = 'http://127.0.0.1:3000'` before launching the backend. The development server proxies `/api` to port 8420, including streams and uploads. The exact development origin is opt-in; unset this variable for ordinary local use.
+
+`npm --prefix web run build` generates the Next.js static export and copies it into the Python package. `npm --prefix web run typecheck` performs standalone TypeScript checking. Production runs use FastAPI to serve the interface on port 8420 and do not need a Node server, SSR, Server Actions or hosted services.
 
 To regenerate README diagram assets after editing their source, run `uv run --no-sync python scripts/render_workflow_diagram.py`. This renders documentation only; it does not start the application or any model.
 

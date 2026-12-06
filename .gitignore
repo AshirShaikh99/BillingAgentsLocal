@@ -4,6 +4,9 @@ __pycache__/
 *.egg-info/
 node_modules/
 web/dist/
+web/.next/
+web/out/
+invoice_workspace/.static-build/
 invoice_workspace/static/
 .workspace/
 *.joblib

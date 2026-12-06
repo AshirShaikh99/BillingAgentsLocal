@@ -39,7 +39,7 @@ This was a source audit. No test suites, benchmark/model runs, application serve
 
 | Area | Source-review conclusion |
 |---|---|
-| Local architecture | Appropriate separation between FastAPI/React transport, shared services, workflow engine, domain calculations and persistence. No additional distributed service is required for the initial local product. |
+| Local architecture | Appropriate separation between FastAPI/Next.js transport, shared services, workflow engine, domain calculations and persistence. No additional distributed service is required for the initial local product. |
 | Deterministic verification | Monetary checks remain outside LLM decisions; human mappings preserve original extractions. |
 | Agent coordination | Typed handoffs, read-only bounded search, call/time limits and durable approval pauses remain explicit. |
 | Local inference | MLX runs in a spawned process; llama.cpp transport is loopback-only with proxy bypass and redirects disabled. |

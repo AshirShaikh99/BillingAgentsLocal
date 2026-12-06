@@ -2,7 +2,7 @@
 
 Run all commands below from the repository root. Start with the [project overview](../README.md) for the shortest setup path.
 
-An open-source workspace that brings invoices, purchase orders, and delivery records together, prepares an evidence-linked investigation, and leaves decisions with a person. Run `invoice` to open the local React interface. Originals, extractions, model provenance, workflow checkpoints, corrections, and approvals stay in your workspace directory.
+An open-source workspace that brings invoices, purchase orders, and delivery records together, prepares an evidence-linked investigation, and leaves decisions with a person. Run `invoice` to open the local Next.js interface. Originals, extractions, model provenance, workflow checkpoints, corrections, and approvals stay in your workspace directory.
 
 ## Run it
 
@@ -214,11 +214,12 @@ Pinned Python direct and transitive dependencies are recorded in `uv.lock`; fron
 ## Development and architecture
 
 ```sh
-invoice --no-browser
+INVOICE_DEV_ORIGIN=http://127.0.0.1:3000 uv run --no-sync invoice --no-browser
+# In a second terminal:
 npm --prefix web run dev
 ```
 
-The development server proxies `/api` to the local backend. The release build is packaged under `invoice_workspace/static/`. Build it before building a Python wheel. See [architecture and state model](architecture.md) and [contribution guide](../CONTRIBUTING.md).
+Open `http://127.0.0.1:3000` for Next.js development. The development server proxies `/api` to the local backend on port 8420. The backend accepts this exact development origin only when `INVOICE_DEV_ORIGIN` is set as above; unset it for normal use. In PowerShell, use `$env:INVOICE_DEV_ORIGIN = 'http://127.0.0.1:3000'` before launching the backend. The Next.js static export is copied into `invoice_workspace/static/` by the build command; ordinary use needs only FastAPI, with no separate Node server. Build it before building a Python wheel. See [architecture and state model](architecture.md) and [contribution guide](../CONTRIBUTING.md).
 
 Build and verify a distributable with:
 

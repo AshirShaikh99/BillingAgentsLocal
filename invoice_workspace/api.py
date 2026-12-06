@@ -2,6 +2,7 @@ import asyncio
 import csv
 import io
 import json
+import os
 from contextlib import asynccontextmanager
 from email.message import EmailMessage
 from pathlib import Path
@@ -40,6 +41,11 @@ from .store import now
 
 
 def create_app(root, watch=None, settings=None):
+    # Opt-in for the loopback Next.js development proxy only. Packaged builds
+    # use same-origin FastAPI access and do not need this exception.
+    development_origin = os.environ.get("INVOICE_DEV_ORIGIN", "")
+    if development_origin not in {"", "http://127.0.0.1:3000"}:
+        raise ValueError("INVOICE_DEV_ORIGIN must be http://127.0.0.1:3000 or unset")
     application = WorkspaceService(root, settings)
     settings = application.settings
     store = application.store
@@ -93,7 +99,11 @@ def create_app(root, watch=None, settings=None):
             allowed.add("testserver")
         if host not in allowed:
             return Response("Local access only", status_code=403)
-        if origin and origin_url.netloc != request.headers.get("host"):
+        if (
+            origin
+            and origin != development_origin
+            and origin_url.netloc != request.headers.get("host")
+        ):
             return Response("Cross-origin access denied", status_code=403)
         if origin and origin_url.scheme != request.url.scheme:
             return Response("Cross-origin scheme denied", status_code=403)

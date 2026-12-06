@@ -7,23 +7,23 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "build": "tsc -b && vite build --outDir ../invoice_workspace/static --emptyOutDir",
-    "preview": "vite preview --host 127.0.0.1",
+    "dev": "node scripts/next.mjs dev --hostname 127.0.0.1 --port 3000",
+    "build": "node scripts/next.mjs build && node scripts/export-ui.mjs",
+    "typecheck": "node scripts/next.mjs typegen && tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
-    "format:check": "prettier --check src vite.config.ts tsconfig.json"
+    "format:check": "prettier --check src scripts next.config.mjs tsconfig.json next-env.d.ts"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "next": "16.5.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^4.3.4",
     "prettier": "^3.10.2",
     "typescript": "~5.7.2",
-    "vite": "^6.0.5"
+    "@types/node": "^24.0.0"
   }
 }

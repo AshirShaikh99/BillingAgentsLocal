@@ -81,7 +81,7 @@ def render(active=None, pulse=0):
     )
     draw.text(
         (56, 124),
-        "Local processing. Evidence-linked findings. Human approval.",
+        "Next.js web UI + CLI. Local processing. Human approval.",
         fill=MUTED,
         font=font(23),
     )
@@ -130,7 +130,12 @@ def render(active=None, pulse=0):
     # The label on the return path makes the snake reading order explicit.
     draw.text((1190, 383), "CONTINUE", fill=MUTED, font=font(12), anchor="rm")
     draw.rounded_rectangle((56, 620, 1224, 724), radius=14, fill="#e4eae2")
-    draw.text((78, 637), "SHARED LOCAL FOUNDATION", fill=TEAL, font=font(16, True))
+    draw.text(
+        (78, 637),
+        "NEXT.JS APP ROUTER UI  /  FASTAPI  /  SHARED LOCAL ENGINE",
+        fill=TEAL,
+        font=font(16, True),
+    )
     draw.text(
         (78, 666),
         "SQLite records + original files + resumable LangGraph checkpoints",

@@ -2,6 +2,12 @@
 
 ```mermaid
 flowchart TD
+    B[Next.js App Router build] --> S[Static HTML / CSS / JS packaged with Python]
+    S --> UI[Local Next.js web interface]
+    UI --> API[FastAPI /api routes]
+    CLI[CLI] --> SERVICE[Shared WorkspaceService]
+    API --> SERVICE
+    SERVICE --> I
     I[Upload or approved watch folder] --> Q[SQLite document queue]
     Q --> E[Extraction agent]
     E --> D[Docling process / PDF text / structured JSON]
@@ -22,7 +28,13 @@ flowchart TD
 
 ## Boundaries
 
-- FastAPI serves local APIs and the compiled React/TypeScript interface. Synchronous database and model work stays off the asyncio event loop; OCR and native model execution are isolated in processes. The worker thread serializes agent workflows. One shared inference service limits simultaneous model residency.
+- Next.js App Router builds the TypeScript interface as a static export. The root layout owns metadata and global styles; a client component owns interactive workspace state and browser-only API/event access. Build-time rendering never reads a private workspace. FastAPI serves the exported assets and local APIs on one origin; packaged operation does not require a Next.js server. Synchronous database and model work stays off the asyncio event loop; OCR and native model execution are isolated in processes. The worker thread serializes agent workflows. One shared inference service limits simultaneous model residency.
+
+## Web build and development
+
+`npm --prefix web run build` runs `next build` and copies the completed `web/out/` export into `invoice_workspace/static/`. The copy step replaces the previous frontend only after export succeeds. Python wheels include these assets; generated exports, Next.js caches and Node dependencies are ignored by Git and excluded from source archives.
+
+For hot reload, set `INVOICE_DEV_ORIGIN=http://127.0.0.1:3000` when launching the backend, and run `npm --prefix web run dev` in a second terminal. The Next.js development server binds `127.0.0.1:3000` and proxies `/api` to `127.0.0.1:8420`. That exact origin is accepted by the backend only when explicitly enabled; other cross-origin and cross-site requests remain rejected. No CORS is enabled. Unset the variable for ordinary packaged use. The production export contains no proxy or server-side API routes. CLI wrappers disable Next.js build/development telemetry. System fonts avoid build-time font downloads.
 - SQLite `workspace.sqlite3` stores documents, original hashes, jobs, case revisions, match labels, explicit mappings, drafts, and the audit history. Originals are immutable blobs named by generated IDs under `originals/`. Filenames never become paths.
 - LangGraph `checkpoints.sqlite3` stores typed extraction and case graph checkpoints. Each case uses an invoice ID plus an evidence/configuration/matcher fingerprint. `interrupt()` creates a persistent human approval pause. A new evidence revision starts a new graph while retaining the old trace.
 - Docling's complete export and extracted page text are stored under `artifacts/`. Human corrections retain before/after values in the event history. Generated text never overwrites originals.

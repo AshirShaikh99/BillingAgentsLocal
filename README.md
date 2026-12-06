@@ -90,7 +90,9 @@ See [MLX settings](examples/settings.mlx.json), [local server settings](examples
 
 ```mermaid
 flowchart TD
-    UI[Local React web UI] --> API[FastAPI routes]
+    BUILD[Next.js App Router static export] --> ASSETS[Packaged HTML / CSS / JavaScript]
+    ASSETS --> UI[Local Next.js web UI]
+    UI --> API[FastAPI routes]
     CLI[CLI commands] --> SERVICE[Shared WorkspaceService]
     API --> SERVICE
     SERVICE --> QUEUE[Persisted jobs and workspace ownership]
@@ -108,7 +110,7 @@ flowchart TD
     STORE[Local SQLite / originals / artifacts / LangGraph checkpoints] --- SERVICE
 ```
 
-Python/FastAPI serves the API; React/TypeScript provides the UI. SQLite stores records and jobs, LangGraph manages resumable workflows, and optional Docling, scikit-learn and local inference adapters handle OCR, matching and generation. The UI and CLI share the same application service and financial rules. Read the [architecture and state model](docs/architecture.md) for concurrency, budgets and storage boundaries.
+**Next.js App Router with TypeScript** provides the web interface. Next.js builds a static export that is packaged with Python and served locally by FastAPI alongside the API; users do not need a separate Node server at runtime. Next.js uses React for its components. SQLite stores records and jobs, LangGraph manages resumable workflows, and optional Docling, scikit-learn and local inference adapters handle OCR, matching and generation. The UI and CLI share the same application service and financial rules. Read the [architecture and state model](docs/architecture.md) for concurrency, budgets and storage boundaries.
 
 ## Local by design
 

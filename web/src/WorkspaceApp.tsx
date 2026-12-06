@@ -1,5 +1,6 @@
+"use client";
+
 import React, { useEffect, useRef, useState } from "react";
-import { createRoot } from "react-dom/client";
 import {
   ArrowDownToLine,
   ArrowLeft,
@@ -33,7 +34,6 @@ import {
   Mic,
   Volume2,
 } from "lucide-react";
-import "./style.css";
 import { money, nonzero } from "./money";
 import { WorkspaceSetup } from "./WorkspaceSetup";
 import { FindingDecision } from "./FindingDecision";
@@ -149,7 +149,7 @@ async function api(path: string, init?: RequestInit) {
   }
   return res.json();
 }
-function App() {
+export default function WorkspaceApp() {
   const [ws, setWs] = useState<Workspace | null>(null),
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
@@ -2236,8 +2236,3 @@ function Badge({ c }: { c: Case }) {
     </span>
   );
 }
-createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
